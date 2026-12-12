@@ -47,7 +47,6 @@ Create a new cloud environment:
     zig-mirror.tsimnet.eu
     zig.bcr.ist
     zig.chainsafe.dev
-    zig.karearl.com
     zig.linus.dev
     zig.mirror.mschae23.de
     zig.savalione.com
