@@ -7,8 +7,9 @@ This sets up the Claude Code on the web environment the way I like it.
 Create a new cloud environment:
 
 1. Name: `Mine YYMM.0.N`, a CalVer tag, e.g. `Mine 2609.0.103`: the year and
-   month of creation, and N one higher than the previous environment's. N
-   starts at 100 so names sort lexicographically
+   month of creation, and N counting the environments created that month: 101
+   for the first, one higher for each after it. N starts over each month and
+   has three digits so names sort lexicographically
 2. Network access: Limited
 3. Check **Allow package managers**. Everything
    Anthropic already trusts — npm, PyPI, Maven Central, the GitHub asset hosts,
