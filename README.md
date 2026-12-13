@@ -83,6 +83,15 @@ Create a new cloud environment:
    `go.sh` and everything below it. Copying just the `curl` line onto a
    workstation still gets refused, which is the point.
 
+A cloud session can do all of this itself: ask Claude to create the next
+environment from this Quickstart, and approve each prompt. Creating an
+environment takes at most 20 allowed domains, so Claude adds the rest in a
+second update. That update can only edit the environment the session runs on,
+so the session has to move onto the new environment as part of creating it.
+The setup script does not run in that session; the first fresh session on the
+new environment is what tests it. The session cannot delete the previous
+environment. Delete it in the environment settings once the new one works.
+
 The setup script runs when the environment image is built, and *only* then — a
 later session boots straight past it ("Fast resume: Environment already
 configured — Skipping initialization script for faster startup"). So an existing
