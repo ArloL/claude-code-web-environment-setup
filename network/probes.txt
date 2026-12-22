@@ -39,3 +39,7 @@ https://www.freelance.de/login.php
 # index behind it answers -- the front page alone would still render without
 # it.
 https://www.freelancermap.de/projekte
+
+# Swift toolchains. A release tarball's signature: under 1 kB, in the same
+# directory as the tarball, which is around a gigabyte.
+https://download.swift.org/swift-6.4.4-release/ubuntu2404/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-ubuntu24.04.tar.gz.sig

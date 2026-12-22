@@ -33,5 +33,12 @@ docs.zizmor.sh
 # https://github.com/ArloL/drifty pom.xml
 sonarcloud.io
 
+# Swift toolchains for Linux, to build and test breezy's BreezyKit. The
+# tarballs and their signatures come from this host, without a redirect; the
+# release index is on www.swift.org, which is in Anthropic's default list.
+# Source of truth: BreezyKit/Package.swift in https://github.com/ArloL/breezy,
+# and the download URL in https://github.com/jdx/mise src/plugins/core/swift.rs
+download.swift.org
+
 # Maven Central is NOT listed: repo.maven.apache.org and repo1.maven.org are in
 # Anthropic's default list.
