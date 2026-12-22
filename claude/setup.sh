@@ -20,3 +20,6 @@ cp settings.json "${HOME}/.claude/settings.json"
 sh plugins.sh
 
 sh skills.sh
+
+# After skills.sh, which fetches the dotfiles.
+sh usage.sh

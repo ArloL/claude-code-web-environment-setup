@@ -160,6 +160,23 @@ Code syncs down from my account.
 The tarball is fetched from `codeload.github.com` for the reason the plugins
 section gives, and carries the same limitation.
 
+# Claude Code usage
+
+[`claude/usage.sh`](claude/usage.sh) links
+[`claude-usage`](https://github.com/ArloL/dotfiles/tree/main/config/claude) into
+`~/.config/claude`, and the dotfiles' `AGENTS.md`, which tells agents to run it,
+to `~/.claude/CLAUDE.md`. A session can then see how much of the account's 5h and
+7d limits is used, and how much of that is its own doing.
+
+- The hooks in [`claude/settings.json`](claude/settings.json) log each turn's
+  tokens.
+- Cloud sessions have no status line, which is where the percentages come from
+  on a Mac. `CLAUDE_USAGE_PROBE=1` in the same file makes `claude-usage` ask a
+  nested `claude --print` instead, at most every 10 minutes and only when an
+  agent runs it.
+
+The log lives in the VM and is gone with it.
+
 # Playwright
 
 Browsers are not preinstalled — they are ~500 MB and tied to the Playwright
