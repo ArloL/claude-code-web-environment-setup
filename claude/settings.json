@@ -2,9 +2,6 @@
   "env": {
     "CLAUDE_USAGE_PROBE": "1"
   },
-  "permissions": {
-    "allow": ["mcp__claude-code-remote__archive_session"]
-  },
   "hooks": {
     "SessionStart": [
       {
