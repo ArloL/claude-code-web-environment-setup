@@ -92,13 +92,18 @@ The setup script does not run in that session; the first fresh session on the
 new environment is what tests it. The session cannot delete the previous
 environment. Delete it in the environment settings once the new one works.
 
-The setup script runs when the environment image is built, and *only* then — a
-later session boots straight past it ("Fast resume: Environment already
-configured — Skipping initialization script for faster startup"). So an existing
-environment keeps running whatever revision of this repo it was built against,
-however long ago that was: `~/arlo-setup` is a snapshot, not a checkout. Changes
-here reach an environment when it is rebuilt. To pick them up in a session
-already running:
+Changes here reach new sessions once the environment's cached image is rebuilt.
+The setup script runs only then, so `~/arlo-setup` is a snapshot, not a checkout.
+The image is
+[rebuilt](https://code.claude.com/docs/en/cloud-environments#environment-caching)
+when a new session starts and
+
+- the image is more than about two days old, or
+- the setup script or the allowed domains have changed.
+
+To rebuild right away, add or change a comment in the setup script, such as
+`# rebuilt 2026-12-22`, and start a new session. A session that is already
+running keeps its old image. To update it in place:
 
 ```sh
 X_ENVIRONMENT_MINE=1 /bin/bash -c "$(curl --fail --silent --show-error --location https://raw.githubusercontent.com/ArloL/claude-code-web-environment-setup/HEAD/go.sh)"
@@ -135,8 +140,8 @@ default domain list, so this needs nothing in
 
 Both plugins track `main` at image-build time and are then frozen with the rest
 of the snapshot -- neither repository publishes releases a marketplace could
-follow, and `vladikk/modularity` has no tags at all. Rebuilding the environment
-is what updates them. `codeload.github.com` enforces the session's repository
+follow, and `vladikk/modularity` has no tags at all. The next image rebuild
+updates them. `codeload.github.com` enforces the session's repository
 scope, so inside a session that URL answers 403 for every repository except the
 one the session was opened on, and the re-run above dies there.
 
