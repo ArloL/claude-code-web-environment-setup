@@ -27,6 +27,7 @@ Create a new cloud environment:
     docs.zizmor.sh
     download-installer.cdn.mozilla.net
     download.mozilla.org
+    download.swift.org
     download.zigmirror.com
     fs.liujiacai.net
     jitpack.io
