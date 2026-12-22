@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_USAGE_PROBE": "1"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -6,6 +9,15 @@
           {
             "type": "command",
             "command": "$HOME/arlo-setup/claude/session-start.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "timeout": 10
           }
         ]
       }
@@ -17,6 +29,39 @@
           {
             "type": "command",
             "command": "$HOME/arlo-setup/claude/ensure-docker.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "timeout": 10
           }
         ]
       }
