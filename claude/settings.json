@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "command": "~/.local/bin/cclogged hook",
             "timeout": 10
           }
         ]
@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "command": "~/.local/bin/cclogged hook",
             "timeout": 10
           }
         ]
@@ -49,7 +49,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "command": "~/.local/bin/cclogged hook",
             "timeout": 10
           }
         ]
@@ -60,7 +60,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.config/claude/claude_usage.py hook",
+            "command": "~/.local/bin/cclogged hook",
             "timeout": 10
           }
         ]
