@@ -1,0 +1,5 @@
+# Postman Echo, a public service that answers a request with what it received:
+# method, headers, query and body. For checking from a session what an HTTP
+# client really sends. No project's build file declares it.
+# Source of truth: https://learning.postman.com/docs/reference/developer-resources/echo-api/
+postman-echo.com
