@@ -63,8 +63,6 @@ jobs:
     - name: Make sure cclogged runs from where hooks and agents expect it
       run: |
         ~/.local/bin/cclogged
-        # The path the dotfiles' AGENTS.md names until they switch
-        ~/.config/claude/claude-usage
         jq --exit-status '
           [.hooks[][].hooks[].command | select(test("cclogged|claude_usage"))]
           == [range(4) | "~/.local/bin/cclogged hook"]

@@ -12,7 +12,7 @@ set -o xtrace
 # shellcheck source=SCRIPTDIR/../assert-environment.sh
 . "$(dirname "$0")/../assert-environment.sh"
 
-mkdir -p "${HOME}/.local/bin" "${HOME}/.config/claude" "${HOME}/.claude"
+mkdir -p "${HOME}/.local/bin" "${HOME}/.claude"
 
 # The archives of all platforms hold the same Python script
 archive="$(mktemp)"
@@ -24,9 +24,6 @@ tar --extract --gzip --file "${archive}" --directory "${unpacked}"
 install -m 755 "${unpacked}/cclogged" "${HOME}/.local/bin/cclogged"
 rm -rf "${unpacked}"
 rm -f "${archive}"
-
-# The path the dotfiles' AGENTS.md names until they switch
-ln -sf "${HOME}/.local/bin/cclogged" "${HOME}/.config/claude/claude-usage"
 
 agents_md="${HOME}/arlo-dotfiles/claude/AGENTS.md"
 if [ ! -f "${agents_md}" ]; then
