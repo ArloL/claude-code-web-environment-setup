@@ -60,8 +60,15 @@ jobs:
         # assert-environment.sh.
         X_ENVIRONMENT_MINE: 1
       run: sh setup.sh
-    - name: Make sure claude-usage runs from where agents expect it
-      run: ~/.config/claude/claude-usage
+    - name: Make sure cclogged runs from where hooks and agents expect it
+      run: |
+        ~/.local/bin/cclogged
+        # The path the dotfiles' AGENTS.md names until they switch
+        ~/.config/claude/claude-usage
+        jq --exit-status '
+          [.hooks[][].hooks[].command | select(test("cclogged|claude_usage"))]
+          == [range(4) | "~/.local/bin/cclogged hook"]
+        ' ~/.claude/settings.json
     - name: Make sure build did not change anything
       run: git diff --exit-code
     - name: Lint the shell scripts
