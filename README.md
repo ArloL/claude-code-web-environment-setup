@@ -39,6 +39,7 @@ Create a new cloud environment:
     pkg.earth
     pkg.hexops.org
     playwright.download.prss.microsoft.com
+    postman-echo.com
     product-details.mozilla.org
     registry.terraform.io
     searchfox.org
