@@ -182,7 +182,17 @@ much of that is its own doing.
   nested `claude --print` instead, at most every 10 minutes and only when an
   agent runs it.
 
-The log lives in the VM and is gone with it.
+The log lives in the VM and is gone with it, unless `cclogged` can send it to
+[its server](https://github.com/ArloL/cclogged#send-the-records-to-a-server).
+That takes two settings in each environment, neither of which belongs in this
+public repository:
+
+- the environment variable `CCLOGGED_URL`, the server's address without a path
+- a network secret for the server's host that adds the header
+  `Authorization: Bearer TOKEN`, with a token of the environment's own
+
+The host of a network secret needs no entry in the allowed domains. If an upload
+fails, `cclogged` says so in a line that starts with `server:`.
 
 # Playwright
 
