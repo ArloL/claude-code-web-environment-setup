@@ -176,7 +176,8 @@ session can then see how much of the account's 5h and 7d limits is used, and how
 much of that is its own doing.
 
 - The hooks in [`claude/settings.json`](claude/settings.json) log each turn's
-  tokens.
+  tokens, a long turn's at most every 5 minutes. A session that archives itself
+  never reaches `Stop`, so a hook before `archive_session` logs the rest.
 - Cloud sessions have no status line, which is where the percentages come from
   on a Mac. `CLAUDE_USAGE_PROBE=1` in the same file makes `cclogged` ask a
   nested `claude --print` instead, at most every 10 minutes and only when an
