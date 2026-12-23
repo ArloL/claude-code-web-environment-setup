@@ -65,7 +65,7 @@ jobs:
         ~/.local/bin/cclogged
         jq --exit-status '
           [.hooks[][].hooks[].command | select(test("cclogged|claude_usage"))]
-          == [range(4) | "~/.local/bin/cclogged hook"]
+          == [range(6) | "~/.local/bin/cclogged hook"]
         ' ~/.claude/settings.json
     - name: Make sure build did not change anything
       run: git diff --exit-code
