@@ -1,0 +1,5 @@
+# example.com, IANA's reserved documentation domain. A small static page for
+# checking from a session that plain web access works. No project's build file
+# declares it.
+# Source of truth: https://www.iana.org/help/example-domains
+example.com

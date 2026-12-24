@@ -46,3 +46,6 @@ https://download.swift.org/swift-6.4.4-release/ubuntu2404/swift-6.4.4-RELEASE/sw
 
 # Postman Echo. /get is the echo itself, and answers in a few hundred bytes.
 https://postman-echo.com/get
+
+# example.com. The page itself, which is all there is and under 1 kB.
+https://example.com/
