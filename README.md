@@ -29,6 +29,7 @@ Create a new cloud environment:
     download.mozilla.org
     download.swift.org
     download.zigmirror.com
+    example.com
     fs.liujiacai.net
     jitpack.io
     mise-java.jdx.dev
